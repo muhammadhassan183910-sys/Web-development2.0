@@ -1,0 +1,205 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Hassan Academy: 3D animation and software engineering courses</title>
+<link href="https://fonts.googleapis.com/css2?family=Libre+Caslon+Display&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth;background:#000}body{overflow-x:hidden;background:#000;color:#fff;font-family:Inter,sans-serif}
+a{color:inherit;text-decoration:none}
+nav{position:fixed;z-index:5;left:23.3vw;right:23.4vw;top:4.6vh;height:4.4vh;display:flex;align-items:center;font:500 max(11px,.78vw) Inter,sans-serif}
+.logo{display:flex;align-items:center;gap:.6vw;font:max(17px,1.55vw)/1 'Libre Caslon Display',serif}
+.logo i{width:max(17px,2.1vw);height:max(20px,2.4vw);background:#b8a58a;border-radius:4px;position:relative}
+.logo i::after{content:"";position:absolute;left:32%;width:24%;top:0;height:64%;background:#16120d}
+.logo small{display:block;font:max(8px,.6vw) Inter,sans-serif;opacity:.7}
+.mid{display:flex;gap:2.3vw;margin-left:8vw;opacity:.88}
+.right{margin-left:auto;display:flex;gap:2.4vw;align-items:center}
+.pill{background:#fff;color:#000;border-radius:.4vw;padding:.55vw 1vw;white-space:nowrap;transition:transform .2s}.pill:hover{transform:translateY(-1px)}
+h1{--fs:min(42vh,26vw);position:absolute;z-index:1;width:100%;text-align:center;top:calc(46.5vh - var(--fs)*.8);font:400 var(--fs)/1 'Libre Caslon Display',serif;letter-spacing:-.02em;background:linear-gradient(#fff 45%,#b8a58a);-webkit-background-clip:text;background-clip:text;color:transparent}
+.links{position:absolute;z-index:1;top:51.1vh;width:100%;display:flex;justify-content:center;flex-wrap:wrap;gap:8px 2.1vw;font:500 max(10px,.74vw) Inter,sans-serif}
+canvas{position:absolute;top:0;left:0;z-index:2}
+body::before{content:"";position:fixed;inset:0 0 auto;height:76px;z-index:4;background:#000c;backdrop-filter:blur(12px);opacity:var(--n,0);transition:opacity .3s}
+#bar{position:fixed;z-index:6;top:0;left:0;height:3px;width:100%;background:#e6c27a;transform-origin:0 0;transform:scaleX(0)}
+main{position:relative;z-index:3;padding-top:100vh}
+section{padding:14vh 10vw;scroll-margin-top:40px}
+h2{font:400 clamp(34px,5vw,76px)/1.1 'Libre Caslon Display',serif;margin-bottom:5vh}
+#about p{font:400 clamp(28px,4vw,60px)/1.3 'Libre Caslon Display',serif;max-width:20em}
+#about span{opacity:.15;transition:opacity .3s}#about span.lit{opacity:1}
+#courses{height:300vh;padding:0}
+.pin{position:sticky;top:0;height:100vh;overflow:hidden;display:flex;flex-direction:column;justify-content:center;padding-left:10vw}
+.track{display:flex;gap:28px;width:max-content;padding-right:10vw;will-change:transform}
+.card{width:min(76vw,340px);height:min(56vh,440px);border-radius:18px;padding:28px;display:flex;flex-direction:column;justify-content:flex-end;gap:12px;border:1px solid #ffffff26;background:linear-gradient(160deg,var(--c),#08080a)}
+.card h3{font:400 34px/1.15 'Libre Caslon Display',serif}.card p{line-height:1.6;opacity:.75}
+.path{position:relative;list-style:none;max-width:640px;padding-left:36px}
+.path::before,.path::after{content:"";position:absolute;left:0;top:0;width:2px;height:100%;background:#ffffff22}
+.path::after{background:#e6c27a;transform-origin:top;transform:scaleY(var(--p,0))}
+.path li{padding:4vh 0}.path b{display:block;font:400 34px 'Libre Caslon Display',serif;margin-bottom:8px}
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .9s,transform .9s cubic-bezier(.16,1,.3,1)}.reveal.in{opacity:1;transform:none}
+#join{text-align:center;min-height:80vh}#join .pill{display:inline-block;padding:16px 32px;border-radius:40px}
+@media(prefers-reduced-motion:reduce){.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+@media(max-width:760px){nav{left:5vw;right:5vw;top:2.5vh}.mid,.sign{display:none}h1{--fs:30vw;top:14vh}.links{top:36vh;padding:0 8vw}}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<nav>
+  <a class="logo" href="#"><i></i><span>Hassan<small>3D &amp; software academy</small></span></a>
+  <div class="mid"><a href="#about">About</a><a href="#courses">Courses</a><a href="#path">Learning path</a><a href="#join">Join</a></div>
+  <div class="right"><a class="sign" href="#">Sign in</a><a class="pill" href="#courses">Start learning</a></div>
+</nav>
+<h1>Hassan</h1>
+<div class="links"><a href="#">3D Modeling</a><a href="#">Animation</a><a href="#">Rigging</a><a href="#">VFX</a><a href="#">Web Development</a><a href="#">Data Structures</a><a href="#">Software Design</a><a href="#">DevOps</a></div>
+<div id="bar"></div>
+<main>
+<section id="about"><p>Learn to create worlds in 3D and build the software behind them, one project at a time.</p></section>
+<section id="courses"><div class="pin"><h2>Courses</h2><div class="track"><article class="card" style="--c:#1f6f8b"><h3>3D Modeling</h3><p>Build objects and characters in Blender, from simple shapes to detailed models.</p></article><article class="card" style="--c:#8e2d8a"><h3>Animation</h3><p>Learn timing, walk cycles and acting to bring characters to life.</p></article><article class="card" style="--c:#d1342f"><h3>Visual Effects</h3><p>Create particles, lighting and compositing for film-style shots.</p></article><article class="card" style="--c:#0f7a5a"><h3>Programming</h3><p>Start with Python and JavaScript, then data structures and algorithms.</p></article><article class="card" style="--c:#1857d6"><h3>Web Development</h3><p>Design and build complete websites and put them online.</p></article><article class="card" style="--c:#e8761c"><h3>Software Engineering</h3><p>Write clean code, test it, use Git and design larger systems.</p></article></div></div></section>
+<section id="path"><h2 class="reveal">Your learning path</h2><ol class="path"><li class="reveal"><b>Learn the basics</b>Short lessons on tools and core ideas.</li><li class="reveal"><b>Practise</b>Small exercises after every topic.</li><li class="reveal"><b>Build projects</b>Make an animation or an app of your own.</li><li class="reveal"><b>Show your work</b>Put your best pieces into a portfolio.</li></ol></section>
+<section id="join"><h2 class="reveal">Start your first project</h2><a class="pill reveal" href="#courses">Explore courses</a></section>
+</main>
+<script type="module">
+import * as THREE from 'three';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+
+const titles=['3D Modeling Basics','Software Engineering','Character Animation','Data Structures','Blender Masterclass','Clean Code','Rigging and Skinning','Algorithms','Texturing and UVs','Web Development','Lighting and Rendering','System Design','Motion Graphics','Python Programming','Maya Essentials','Database Design','Visual Effects','Git and GitHub','Sculpting Characters','JavaScript','Storyboarding','Object Oriented Design','Unreal Engine','DevOps','Particle Simulation','Software Testing','Game Animation','Mobile Apps','Compositing','Cloud Computing','Walk Cycles','Computer Networks'];
+await Promise.all([document.fonts.load("60px 'Libre Caslon Display'"),document.fonts.load('500 24px Inter')]).catch(()=>{});
+
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));
+renderer.toneMapping=THREE.ACESFilmicToneMapping; renderer.toneMappingExposure=1.05;
+document.body.append(renderer.domElement);
+const scene=new THREE.Scene();
+scene.environment=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
+const light=(c,i,...p)=>{const l=new THREE.DirectionalLight(c,i);l.position.set(...p);scene.add(l)};
+light('#fff3e4',2.4,-4,6,6); light('#bfd2ff',1.1,6,3,-4);
+scene.add(new THREE.AmbientLight('#fff',.12)); scene.environmentIntensity=.55;
+const camera=new THREE.PerspectiveCamera(19.5,1,.1,100);
+const resize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;camera.fov=innerWidth<innerHeight||innerWidth<=760?40:19.5;camera.position.set(3.6,2.15,7.4);camera.lookAt(-1.4,.05,-.6);camera.updateProjectionMatrix()};
+addEventListener('resize',resize); resize();
+
+function texture(w,h,draw){
+  const c=document.createElement('canvas'); c.width=w; c.height=h; draw(c.getContext('2d'));
+  const t=new THREE.CanvasTexture(c); t.colorSpace=THREE.SRGBColorSpace; t.anisotropy=renderer.capabilities.getMaxAnisotropy(); return t;
+}
+const pages=v=>texture(256,256,g=>{g.fillStyle='#efe7d6';g.fillRect(0,0,256,256);for(let k=0;k<256;k+=2){g.fillStyle=`rgba(110,80,45,${.05+Math.random()*.12})`;v?g.fillRect(k,0,1,256):g.fillRect(0,k,256,1)}});
+
+const palettes=[['#0b1d3a','#1f6f8b','#7ee8fa'],['#2b0a3d','#8e2d8a','#ffb86c'],['#5c0a12','#d1342f','#ffd9a0'],['#04261f','#0f7a5a','#c6f6a8'],['#f6efe2','#e4d3b4','#c2410c'],['#090909','#26262b','#e6c27a'],['#06246b','#1857d6','#ffe45c'],['#7a2e0e','#e8761c','#fff1d0']];
+
+function cover(title,i){
+  return texture(768,1152,g=>{
+    g.scale(1.5,1.5);
+    const [c1,c2,ac]=palettes[(i*3)%8], ink=c1==='#f6efe2'?'#1a1410':'#fff';
+    const bg=g.createLinearGradient(0,0,512,768); bg.addColorStop(0,c1); bg.addColorStop(1,c2);
+    g.fillStyle=bg; g.fillRect(0,0,512,768);
+    const glow=g.createRadialGradient(256,500,10,256,500,320); glow.addColorStop(0,ac+'66'); glow.addColorStop(1,ac+'00');
+    g.fillStyle=glow; g.fillRect(0,0,512,768);
+    g.save(); g.translate(256,495); g.strokeStyle=g.fillStyle=ac; g.lineWidth=2;
+    const poly=(p,f)=>{g.beginPath();p.forEach(q=>g.lineTo(...q));g.closePath();g.fillStyle=f;g.fill()};
+    const ball=(x,y,r)=>{const b=g.createRadialGradient(x-r*.35,y-r*.4,r*.05,x,y,r);b.addColorStop(0,'#fff');b.addColorStop(.25,ac);b.addColorStop(1,c1);g.fillStyle=b;g.beginPath();g.arc(x,y,r,0,7);g.fill()};
+    const m=(i%2?4:0)+Math.floor(i/2)%4;
+    if(m===0) for(let k=0;k<36;k++){g.save();g.rotate(k*Math.PI/18);g.beginPath();g.ellipse(72,0,82,34,0,0,7);g.globalAlpha=.55;g.stroke();g.restore()}
+    if(m===1){g.shadowColor='#0008';g.shadowBlur=30;g.shadowOffsetY=18;ball(-20,10,115);ball(105,-80,52);ball(-125,95,38);ball(100,100,26)}
+    if(m===2) for(const [x,y] of [[0,-70],[-70,50],[70,50]]){const a=68,b=39;
+      poly([[x,y-b*2],[x+a,y-b],[x,y],[x-a,y-b]],ac);poly([[x-a,y-b],[x,y],[x,y+b*1.8],[x-a,y+b*.8]],c2);poly([[x,y],[x+a,y-b],[x+a,y+b*.8],[x,y+b*1.8]],c1)}
+    if(m===3) for(let r=0;r<22;r++){g.beginPath();for(let x=-230;x<=230;x+=8)g.lineTo(x,r*11-110+Math.sin(x*.025+r*.4)*38*Math.exp(-x*x/22000));g.stroke()}
+    if(m===4){g.shadowColor='#000a';g.shadowBlur=36;g.shadowOffsetY=20;g.fillStyle='#10131a';g.beginPath();g.roundRect(-190,-125,380,260,16);g.fill();g.shadowColor='transparent';
+      ['#ff5f56','#ffbd2e','#27c93f'].forEach((c,k)=>{g.fillStyle=c;g.beginPath();g.arc(-165+k*24,-101,7,0,7);g.fill()});
+      for(let r=0;r<8;r++){let x=-165+(r%3)*26;for(let k=0;k<3;k++){const w=30+((r*37+k*53+i*11)%70);g.fillStyle=[ac,'#7dd3fc','#e5e7eb'][(r+k)%3];g.fillRect(x,-70+r*24,w,9);x+=w+12}}}
+    if(m===5){const P=[[0,0],[-130,-90],[120,-105],[160,45],[50,130],[-110,110],[-175,10]];g.lineWidth=3;P.forEach((p,k)=>{g.beginPath();g.moveTo(0,0);g.lineTo(...p);g.lineTo(...P[k%6+1]);g.stroke()});P.forEach((p,k)=>ball(...p,k?19:44))}
+    if(m===6){g.shadowColor='#0007';g.shadowBlur=24;g.shadowOffsetY=14;for(let k=3;k>=0;k--){const y=k*52-80;poly([[0,y-70],[165,y],[0,y+70],[-165,y]],[ac,c2,'#ffffffcc',c1][k])}}
+    if(m===7){g.font='500 19px monospace';g.textAlign='center';for(let r=0;r<6;r++){const n=14+r*7;for(let k=0;k<n;k++){const a=k/n*6.283;g.globalAlpha=1-r*.13;g.fillText((k*7+r+i)%3%2,Math.cos(a)*(45+r*29),Math.sin(a)*(45+r*29))}}}
+    g.restore();
+    g.strokeStyle=ac; g.lineWidth=2; g.strokeRect(20,20,472,728);
+    g.fillStyle=ink; g.textAlign='center';
+    g.font='500 19px Inter, sans-serif'; g.fillText('Hassan Academy',256,62);
+    g.font="66px 'Libre Caslon Display', serif";
+    const lines=[''];
+    for(const w of title.split(' ')){const l=lines.at(-1),t=l?l+' '+w:w;if(l&&g.measureText(t).width>420)lines.push(w);else lines[lines.length-1]=t}
+    lines.forEach((l,k)=>g.fillText(l,256,138+k*68,436));
+    g.fillStyle=ac; g.fillRect(216,690,80,3);
+    g.fillStyle=ink; g.font='500 22px Inter, sans-serif'; g.fillText(i%2?'Software Engineering':'3D Animation',256,727);
+    for(let k=0;k<9000;k++){g.fillStyle=k%2?'#ffffff0d':'#0000000f';g.fillRect(Math.random()*512,Math.random()*768,1.5,1.5)}
+  });
+}
+
+const spine=(title,i)=>texture(128,768,g=>{
+  const [c1,,ac]=palettes[(i*3)%8];
+  g.fillStyle=c1; g.fillRect(0,0,128,768);
+  g.fillStyle=ac; g.fillRect(0,40,128,5); g.fillRect(0,723,128,5);
+  g.translate(64,384); g.rotate(Math.PI/2); g.textAlign='center'; g.textBaseline='middle';
+  g.fillStyle=c1==='#f6efe2'?'#1a1410':'#fff'; g.font="48px 'Libre Caslon Display', serif"; g.fillText(title,0,0,620);
+});
+const geo=new THREE.BoxGeometry(1,1.5,.2);
+const paper=map=>new THREE.MeshStandardMaterial({map,roughness:.9});
+const fore=paper(pages(false)), edge=paper(pages(true));
+const books=titles.map((title,i)=>{
+  const dark=new THREE.Color(palettes[(i*3)%8][0]).multiplyScalar(.62);
+  const mesh=new THREE.Mesh(geo,[fore,
+    new THREE.MeshPhysicalMaterial({map:spine(title,i),roughness:.5,clearcoat:.4}),edge,edge,
+    new THREE.MeshPhysicalMaterial({map:cover(title,i),roughness:.38,clearcoat:.6,clearcoatRoughness:.35}),
+    new THREE.MeshStandardMaterial({color:dark,roughness:.6})]);
+  const group=new THREE.Group();
+  group.position.set(1.55-i*.5,-1.12,.9-i*.2); group.rotation.y=.32;
+  group.add(mesh); scene.add(group); mesh.position.y=-3;
+  return {mesh,y:-3,v:0,z:0,vz:0};
+});
+
+let px=0,py=0,inside=false,moved=-1e9;
+const point=e=>{px=e.clientX;py=e.clientY;inside=true;moved=performance.now()};
+addEventListener('pointermove',point); addEventListener('pointerdown',point);
+document.documentElement.addEventListener('pointerleave',()=>inside=false);
+addEventListener('blur',()=>inside=false);
+const coarse=matchMedia('(pointer: coarse)').matches, v=new THREE.Vector3();
+const screen=m=>{m.localToWorld(v.set(0,.1,0)).project(camera);return [(v.x+1)/2*innerWidth,(1-v.y)/2*innerHeight]};
+
+const row=new THREE.Group(); scene.add(row); books.forEach(k=>row.add(k.mesh.parent));
+const $=q=>document.querySelector(q), clamp=n=>Math.min(Math.max(n,0),1);
+const about=$('#about p'); about.innerHTML=about.textContent.split(' ').map(w=>`<span>${w}</span>`).join(' ');
+const words=about.querySelectorAll('span'), sec=$('#courses'), track=$('.track'), path=$('.path');
+function onScroll(){
+  const H=innerHeight, max=document.documentElement.scrollHeight-H;
+  $('#bar').style.transform=`scaleX(${clamp(scrollY/max)})`;
+  document.body.style.setProperty('--n',scrollY>H*.6?1:0);
+  $('h1').style.translate=`0 ${scrollY*.45}px`; $('h1').style.opacity=1-clamp(scrollY/(H*.7));
+  row.position.x=clamp(scrollY/H)*5;
+  const a=clamp((H*.85-about.getBoundingClientRect().top)/(H*.6));
+  words.forEach((w,i)=>w.classList.toggle('lit',i<a*words.length));
+  const r=sec.getBoundingClientRect();
+  track.style.transform=`translateX(${-clamp(-r.top/(r.height-H))*Math.max(track.scrollWidth-innerWidth*.9,0)}px)`;
+  const q=path.getBoundingClientRect(); path.style.setProperty('--p',clamp((H*.7-q.top)/q.height));
+}
+addEventListener('scroll',onScroll,{passive:true}); addEventListener('resize',onScroll); onScroll();
+const io=new IntersectionObserver(es=>es.forEach(e=>e.isIntersecting&&e.target.classList.add('in')),{threshold:.2});
+document.querySelectorAll('.reveal').forEach(e=>io.observe(e));
+const start=performance.now(); let last=start;
+renderer.setAnimationLoop(now=>{
+  const dt=Math.min(Math.max((now-last)/1000,0),.05),h=dt/4,t=(now-start)/1000; last=now;
+  if(scrollY>innerHeight)return;
+  scene.updateMatrixWorld();
+  let x=px,y=py+scrollY,on=inside;
+  if(coarse||now-moved>4000){
+    const u=(Math.sin(t*.45)+1)/2,a=screen(books[29].mesh),b=screen(books[1].mesh);
+    x=a[0]+(b[0]-a[0])*u; y=a[1]+(b[1]-a[1])*u; on=true;
+  }
+  const s=Math.max(innerWidth,innerHeight)*.085;
+  books.forEach((k,i)=>{
+    const [sx,sy]=screen(k.mesh);
+    const lift=on?.78*Math.exp(-((sx-x)**2+((sy-y)*.55)**2)/(s*s)):0;
+    const ready=t>.25+(32-i)*.035, ty=ready?lift:-3, tz=ready?lift*.35:0;
+    for(let n=0;n<4;n++){
+      k.v+=((ty-k.y)*70-k.v*12.5)*h; k.y+=k.v*h;
+      k.vz+=((tz-k.z)*70-k.vz*12.5)*h; k.z+=k.vz*h;
+    }
+    k.mesh.position.set(0,k.y,k.z); k.mesh.rotation.x=-k.v*.012;
+  });
+  renderer.render(scene,camera);
+});
+
+const rise=(el,from,delay,duration)=>el.animate([{opacity:0,...from},{opacity:1,transform:'none',filter:'none'}],{delay,duration,easing:'cubic-bezier(.2,.8,.2,1)',fill:'backwards'});
+rise(document.querySelector('h1'),{transform:'translateY(4vh)',filter:'blur(14px)'},150,1400);
+rise(document.querySelector('nav'),{transform:'translateY(-1.2vh)'},700,900);
+rise(document.querySelector('.links'),{transform:'translateY(1.2vh)'},850,900);
+</script>
+</body>
+</html>
